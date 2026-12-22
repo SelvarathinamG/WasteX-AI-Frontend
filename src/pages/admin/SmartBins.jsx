@@ -1,3 +1,5 @@
+import ViewSwitch from '../../components/ViewSwitch'
+import { List, LayoutGrid } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Plus, Search } from 'lucide-react'
@@ -50,7 +52,7 @@ export default function SmartBins() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex items-center gap-2 flex-1 min-w-[220px]">
+        <div className="filter-tools flex items-center gap-2 flex-1 min-w-[220px]">
           <div className="relative flex-1 max-w-sm">
             <Search size={15} className="absolute left-3 top-2.5 text-slate-400" />
             <input
@@ -85,7 +87,8 @@ export default function SmartBins() {
           No smart bins match your search. Try a different filter, or add a new bin.
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="bin-layout grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <ViewSwitch label="Bin layout" primary="Cards" alternate="List" icons={[LayoutGrid, List]} />
           {filtered.map((bin) => (
             <SmartBinCard
               key={bin.binId}

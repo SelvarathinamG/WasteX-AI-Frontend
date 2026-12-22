@@ -58,17 +58,17 @@ export default function VendorDashboard() {
 
   if (vendorProfile?.licenseStatus !== 'VERIFIED') {
     return (
-      <div className="flex min-h-screen bg-[#F4F6F8]"><Sidebar items={NAV_ITEMS} roleLabel="Vendor" /><div className="flex-1 min-w-0"><Topbar title={vendorProfile?.businessName || 'Vendor account'} subtitle="Verification required" /><main className="p-6 max-w-[900px] mx-auto"><div className="bg-white rounded-xl border border-amber-200 p-8 text-center"><p className="text-lg font-semibold text-slate-800">Your account is awaiting admin verification.</p><p className="text-sm text-slate-500 mt-2">Resource dispatch becomes available after your license is approved.</p></div></main></div></div>
+      <div className="workspace flex min-h-screen"><Sidebar items={NAV_ITEMS} roleLabel="Vendor" /><div className="flex-1 min-w-0"><Topbar title={vendorProfile?.businessName || 'Vendor account'} subtitle="Verification required" /><main className="p-6 max-w-[900px] mx-auto"><div className="bg-white rounded-xl border border-amber-200 p-8 text-center"><p className="text-lg font-semibold text-slate-800">Your account is awaiting admin verification.</p><p className="text-sm text-slate-500 mt-2">Resource dispatch becomes available after your license is approved.</p></div></main></div></div>
     )
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F4F6F8]">
+    <div className="workspace flex min-h-screen">
       <Sidebar items={NAV_ITEMS} roleLabel="Vendor" />
       <div className="flex-1 min-w-0">
         <Topbar title={vendorProfile?.businessName || 'Resource recovery'} subtitle={vendorProfile?.businessType} />
         <main className="p-6 max-w-[1200px] mx-auto space-y-6">
-          <div className={`grid gap-4`} style={{ gridTemplateColumns: `repeat(${relevantTypes.length}, minmax(0,1fr))` }}>
+          <div className={`materials grid gap-4`} style={{ gridTemplateColumns: `repeat(${relevantTypes.length}, minmax(0,1fr))` }}>
             {relevantTypes.map((type) => (
               <StatCard key={type} label={`Available ${capitalize(type)}`} value={formatKg(totals[type])} accent="green" />
             ))}
@@ -76,7 +76,7 @@ export default function VendorDashboard() {
 
           <div className="grid lg:grid-cols-2 gap-4">
             <InventoryChart inventory={inventory} title="Material availability across regions" />
-            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div className="dispatch bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
               <div className="flex items-center gap-2"><MapPin size={16} className="text-wastex-green" /><p className="text-sm font-semibold text-slate-700">Industry dispatch point</p></div>
               <p className="text-sm text-slate-600">{vendorProfile.location || 'Location not supplied'}</p>
               <p className="text-xs text-slate-400">{vendorProfile.latitude && vendorProfile.longitude ? `${vendorProfile.latitude}, ${vendorProfile.longitude}` : 'Add coordinates during registration'}</p>
@@ -96,7 +96,7 @@ export default function VendorDashboard() {
                       const t = types[type]
                       const key = `${region}-${type}`
                       return (
-                        <div key={type} className="border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-3">
+                        <div key={type} className="claim border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="text-xs font-semibold text-slate-500">{capitalize(type)}</p>
                             <p className="font-mono font-bold text-slate-800">{formatKg(t.remainingQuantity)} available</p>
@@ -105,6 +105,7 @@ export default function VendorDashboard() {
                             <input
                               type="number"
                               placeholder="kg"
+                              aria-label={type + " claim in kg for " + region}
                               className="input !w-20 !py-1.5 !text-xs"
                               value={claimAmount[key] || ''}
                               onChange={(e) => setClaimAmount((prev) => ({ ...prev, [key]: e.target.value }))}

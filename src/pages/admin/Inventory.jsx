@@ -36,7 +36,7 @@ export default function Inventory() {
     <div className="space-y-5">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {WASTE_TYPES.map((type) => (
-          <div key={type} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div key={type} className="stock bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
             <p className="text-xs text-slate-500 capitalize">Live {type} available</p>
             <p className="text-xl font-mono font-bold text-slate-800 mt-1">{formatKg(totals[type])}</p>
           </div>

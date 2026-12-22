@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { isFirebaseConfigured } from '../firebase/config'
@@ -7,7 +8,8 @@ export default function ProtectedRoute({ role, children }) {
 
   if (!isFirebaseConfigured) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-navy-950 text-white p-6">
+      <div className="config-screen min-h-screen flex items-center justify-center p-6">
+        <ThemeToggle/>
         <div className="max-w-md text-center space-y-3">
           <h1 className="text-xl font-semibold">Firebase configuration missing</h1>
           <p className="text-sm text-slate-300">

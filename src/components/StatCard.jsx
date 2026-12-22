@@ -7,7 +7,7 @@ export default function StatCard({ label, value, icon: Icon, accent = 'green', s
     navy: 'text-navy-700 bg-slate-100'
   }
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-start justify-between shadow-sm">
+    <div className={`metric metric-${accent} bg-white rounded-xl border border-slate-200 p-4 flex items-start justify-between shadow-sm`}>
       <div>
         <p className="text-xs font-medium text-slate-500">{label}</p>
         <p className="text-2xl font-bold text-slate-800 font-mono mt-1">{value}</p>

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, Square, Thermometer, Droplets, Wind } from 'lucide-react'
-import { WASTE_TYPES, fillStatus, STATUS_COLOR } from '../utils/priority'
+import StatusBadge from './StatusBadge'
+import { WASTE_TYPES, fillStatus } from '../utils/priority'
 import { capitalize, formatKg, formatPercent } from '../utils/formatting'
 import { applyCompartmentValues, setSimulationRunning, tickSimulation, SIM_SPEEDS } from '../services/simulationService'
 import { useToast } from './Toast'
 
 const COMPARTMENT_COLORS = {
-  plastic: '#2563EB',
-  paper: '#9333EA',
-  metal: '#64748B',
-  organic: '#1FA971'
+  plastic: 'var(--plastic)',
+  paper: 'var(--paper)',
+  metal: 'var(--metal)',
+  organic: 'var(--organic)'
 }
 
 export default function BinSimulator({ bin, simulationState }) {
@@ -75,7 +76,7 @@ export default function BinSimulator({ bin, simulationState }) {
   const organic = bin.compartments?.organic || {}
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
+    <div className="simulator bg-white rounded-xl border border-slate-200 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-100">
         <div>
           <p className="font-bold text-slate-800">{bin.binName}</p>
@@ -111,11 +112,11 @@ export default function BinSimulator({ bin, simulationState }) {
             <div key={type} className="border border-slate-200 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-semibold text-sm text-slate-700">{capitalize(type)}</span>
-                <span className="text-[11px] font-bold" style={{ color: STATUS_COLOR[status] }}>{status}</span>
+                <StatusBadge status={status} />
               </div>
 
               {/* 2D vessel visualization */}
-              <div className="relative w-16 h-24 mx-auto mb-3 border-2 border-slate-300 rounded-b-lg rounded-t-sm overflow-hidden bg-slate-50">
+              <div className="tank relative w-16 h-24 mx-auto mb-3 border-2 border-slate-300 rounded-b-lg rounded-t-sm overflow-hidden bg-slate-50">
                 <div
                   className="absolute bottom-0 left-0 right-0 transition-all duration-500"
                   style={{ height: `${Math.min(draft.fill, 100)}%`, background: COMPARTMENT_COLORS[type], opacity: 0.85 }}
@@ -127,7 +128,7 @@ export default function BinSimulator({ bin, simulationState }) {
 
               <label className="text-[11px] text-slate-500">Fill percentage</label>
               <input
-                type="range"
+                type="range" aria-label={type + " fill percentage"} style={{ accentColor: COMPARTMENT_COLORS[type] }}
                 min="0"
                 max="100"
                 value={draft.fill}

@@ -21,7 +21,7 @@ const STYLES = {
 export default function StatusBadge({ status }) {
   const style = STYLES[status] || 'bg-slate-100 text-slate-500 border-slate-200'
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${style}`}>
+    <span className={`status-badge inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${style}`}>
       {String(status || '').replace(/_/g, ' ')}
     </span>
   )
