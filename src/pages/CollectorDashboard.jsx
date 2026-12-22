@@ -103,7 +103,7 @@ export default function CollectorDashboard() {
 
   if (!collectorProfile) {
     return (
-      <div className="flex min-h-screen bg-[#F4F6F8]">
+      <div className="workspace flex min-h-screen">
         <Sidebar items={NAV_ITEMS} roleLabel="Collector" />
         <div className="flex-1">
           <Topbar title="Loading your assignment…" />
@@ -114,7 +114,7 @@ export default function CollectorDashboard() {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F4F6F8]">
+    <div className="workspace flex min-h-screen">
       <Sidebar items={NAV_ITEMS} roleLabel="Collector" />
       <div className="flex-1 min-w-0">
         <Topbar
@@ -122,13 +122,13 @@ export default function CollectorDashboard() {
           subtitle={`Vehicle ${vehicle?.vehicleId || collectorProfile.vehicleId} · ${vehicle?.status || '—'}`}
         />
         <main className="p-6 max-w-[1200px] mx-auto space-y-6">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="route-stats grid grid-cols-3 gap-4">
             <StatCard label="Jobs in queue" value={jobs.length} accent="navy" />
             <StatCard label="Critical / high" value={jobs.filter((j) => j.status === 'CRITICAL' || j.status === 'HIGH').length} accent="red" />
             <StatCard label="Vehicle load" value={`${Number(vehicle?.currentLoad || 0).toFixed(1)} / ${vehicle?.capacity || '—'} kg`} accent={vehicle?.status === 'FULL' ? 'red' : 'green'} />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="route-tools flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-500">Route starts from the vehicle location and balances priority with driving distance.</p>
             <div className="flex gap-2">
               <button onClick={handleLocationUpdate} className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700"><LocateFixed size={14} /> Update live location</button>

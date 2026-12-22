@@ -57,7 +57,7 @@ export default function Overview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard label="Total smart bins" value={stats.totalBins} icon={Trash2} accent="navy" />
         <StatCard label="Critical bins" value={stats.critical} icon={AlertTriangle} accent="red" />
         <StatCard label="High priority bins" value={stats.high} icon={AlertTriangle} accent="orange" />

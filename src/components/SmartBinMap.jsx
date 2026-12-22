@@ -1,4 +1,6 @@
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet'
+import { useEffect } from 'react'
+import { Maximize2, Minimize2 } from 'lucide-react'
+import { useMap, MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import { binOverallStatus, STATUS_COLOR } from '../utils/priority'
 
@@ -15,6 +17,17 @@ function makeIcon(color, pulsing = false) {
     iconSize: [16, 16],
     iconAnchor: [8, 8]
   })
+}
+
+// Keep the tile layer aligned when the sidebar or map changes size.
+function MapLayout() {
+  const map = useMap()
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize({ animate: false, debounceMoveend: true }))
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
+  }, [map])
+  return null
 }
 
 function ClickCapture({ onMapClick }) {
@@ -38,8 +51,13 @@ export default function SmartBinMap({
   vendors = {}
 }) {
   return (
-    <div style={{ height }} className="rounded-lg overflow-hidden border border-slate-200">
+    <div style={{ height }} className="operations-map rounded-lg overflow-hidden border border-slate-200">
+      <label className="map-size" title="Toggle larger map">
+        <input type="checkbox" aria-label="Larger map" />
+        <Maximize2 size={16} /><Minimize2 size={16} />
+      </label>
       <MapContainer center={center} zoom={zoom} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
+        <MapLayout />
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

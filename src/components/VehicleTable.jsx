@@ -1,3 +1,5 @@
+import ViewSwitch from './ViewSwitch'
+import { List, LayoutGrid } from 'lucide-react'
 import { Trash2 } from 'lucide-react'
 import StatusBadge from './StatusBadge'
 import { capitalize } from '../utils/formatting'
@@ -8,7 +10,9 @@ export default function VehicleTable({ vehicles, collectors, onDelete }) {
   if (rows.length === 0) return <EmptyState message="No vehicles yet. Add one before creating collectors." />
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+    <section className="directory">
+      <ViewSwitch mobileCards label="Directory layout" primary="Table" alternate="Cards" icons={[List, LayoutGrid]} />
+      <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-sm">
       <table className="w-full text-sm">
         <thead className="bg-slate-50 text-slate-500 text-xs">
           <tr>
@@ -24,14 +28,14 @@ export default function VehicleTable({ vehicles, collectors, onDelete }) {
         <tbody className="divide-y divide-slate-100">
           {rows.map((v) => (
             <tr key={v.vehicleId} className="hover:bg-slate-50/60">
-              <td className="px-4 py-2.5 font-mono text-xs font-semibold text-slate-700">{v.vehicleId}</td>
-              <td className="px-4 py-2.5">{v.vehicleName}</td>
-              <td className="px-4 py-2.5">{capitalize(v.wasteClass)}</td>
-              <td className="px-4 py-2.5 font-mono text-xs">{v.capacity} kg</td>
-              <td className="px-4 py-2.5">{collectors?.[v.collectorId]?.name || '—'}</td>
-              <td className="px-4 py-2.5"><StatusBadge status={v.status} /></td>
-              <td className="px-4 py-2.5">
-                <button onClick={() => onDelete?.(v)} className="p-1.5 rounded-md text-wastex-red hover:bg-red-50">
+              <td data-field="Vehicle ID" className="px-4 py-2.5 font-mono text-xs font-semibold text-slate-700">{v.vehicleId}</td>
+              <td data-field="Name" className="px-4 py-2.5">{v.vehicleName}</td>
+              <td data-field="Waste class" className="px-4 py-2.5">{capitalize(v.wasteClass)}</td>
+              <td data-field="Capacity" className="px-4 py-2.5 font-mono text-xs">{v.capacity} kg</td>
+              <td data-field="Driver" className="px-4 py-2.5">{collectors?.[v.collectorId]?.name || '—'}</td>
+              <td data-field="Status" className="px-4 py-2.5"><StatusBadge status={v.status} /></td>
+              <td data-field="Actions" className="px-4 py-2.5">
+                <button aria-label="Delete vehicle" onClick={() => onDelete?.(v)} className="p-1.5 rounded-md text-wastex-red hover:bg-red-50">
                   <Trash2 size={14} />
                 </button>
               </td>
@@ -39,6 +43,7 @@ export default function VehicleTable({ vehicles, collectors, onDelete }) {
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </section>
   )
 }

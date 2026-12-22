@@ -1,6 +1,8 @@
+import ThemeToggle from '../components/ThemeToggle'
+import EcoScene from '../components/EcoScene'
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { Recycle, Loader2 } from 'lucide-react'
+import { Recycle, Loader2, ShieldCheck, Truck, Store, UserRound, LockKeyhole, ArrowRight } from 'lucide-react'
 import { loginWithUsername } from '../firebase/auth'
 import { isFirebaseConfigured } from '../firebase/config'
 import { useToast } from '../components/Toast'
@@ -26,7 +28,8 @@ export default function Login() {
 
   if (!isFirebaseConfigured) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-navy-950 text-white p-6">
+      <div className="config-screen min-h-screen flex items-center justify-center p-6">
+        <ThemeToggle/>
         <div className="max-w-md text-center space-y-3">
           <h1 className="text-xl font-semibold">Firebase configuration missing</h1>
           <p className="text-sm text-slate-300">
@@ -67,49 +70,53 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]" />
-      <div className="w-full max-w-sm relative">
-        <div className="flex flex-col items-center mb-6">
-          <div className="w-12 h-12 rounded-xl bg-wastex-green/15 text-wastex-green flex items-center justify-center mb-3">
-            <Recycle size={26} />
-          </div>
-          <h1 className="text-white text-xl font-extrabold tracking-tight">WASTEX AI</h1>
-          <p className="text-slate-400 text-xs mt-1 text-center">AI-Enabled Smart Waste Segregation<br />& Resource Recovery System</p>
-        </div>
-
-        <div className="bg-navy-900 border border-white/5 rounded-2xl shadow-panel p-6">
-          <div className="grid grid-cols-3 bg-navy-950 rounded-lg p-1 mb-5">
+    <div className="login" data-role={tab}>
+      <ThemeToggle/>
+      <section className="landscape">
+        <EcoScene/>
+        <div className="brand"><Recycle size={34}/> WasteX AI</div>
+        <h1>Smarter waste.<br/><span>Cleaner cities.</span></h1>
+        <p>AI-enabled waste segregation and resource recovery</p>
+      </section>
+      <div className="access">
+        <h2>Welcome back</h2>
+        <p>Choose your role to sign in to WasteX AI.</p>
+        <div>
+          <div className="roles">
             {TABS.map((t) => (
               <button
-                key={t.role}
+                key={t.role} aria-pressed={tab === t.role}
                 onClick={() => { setTab(t.role); setError('') }}
                 className={`py-1.5 text-xs font-semibold rounded-md transition-colors ${
                   tab === t.role ? 'bg-wastex-green text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
+                {t.role === 'admin' ? <ShieldCheck/> : t.role === 'collector' ? <Truck/> : <Store/>}
                 {t.label}
               </button>
             ))}
           </div>
 
+          <p className="role-note" key={tab} aria-live="polite">
+            {tab === 'admin' ? 'Monitor bins, crews and fleet activity.' : tab === 'collector' ? 'Review your route and manage pickups.' : 'Check available materials and track dispatches.'}
+          </p>
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="text-xs text-slate-400">Username</label>
+              <label className="text-xs text-slate-400" htmlFor="username">Username</label><UserRound/>
               <input
                 className="w-full mt-1 bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-wastex-green"
-                value={username}
+                id="username" value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder={tab === 'admin' ? 'Selva' : tab === 'collector' ? 'arun01' : 'greencycle'}
                 autoFocus
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400">Password</label>
+              <label className="text-xs text-slate-400" htmlFor="password">Password</label><LockKeyhole/>
               <input
                 type="password"
                 className="w-full mt-1 bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-wastex-green"
-                value={password}
+                id="password" value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
               />
@@ -123,7 +130,7 @@ export default function Login() {
               className="w-full flex items-center justify-center gap-2 bg-wastex-green hover:bg-wastex-greendark text-white text-sm font-semibold py-2.5 rounded-lg transition-colors disabled:opacity-60"
             >
               {loading && <Loader2 size={15} className="animate-spin" />}
-              Sign in
+              Sign in <ArrowRight size={18}/>
             </button>
           </form>
 

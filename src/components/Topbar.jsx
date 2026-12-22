@@ -1,4 +1,6 @@
-import { LogOut, Wifi } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
+import EcoScene from './EcoScene'
+import { LogOut, Wifi, Rows3, LayoutDashboard } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 
@@ -12,12 +14,15 @@ export default function Topbar({ title, subtitle }) {
   }
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-30">
-      <div>
-        <h1 className="text-lg font-bold text-slate-800">{title}</h1>
-        {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
-      </div>
-      <div className="flex items-center gap-4">
+    <>
+    <header className="app-bar">
+      <div className="bar-label"><LayoutDashboard size={17}/> Operations workspace</div>
+      <div className="tools flex items-center gap-3">
+        <ThemeToggle />
+        <label className="density" title="Compact spacing">
+          <input type="checkbox" aria-label="Compact spacing" />
+          <Rows3 size={18} />
+        </label>
         <div className="hidden sm:flex items-center gap-1.5 text-xs text-wastex-green font-medium">
           <Wifi size={14} />
           Live
@@ -36,5 +41,13 @@ export default function Topbar({ title, subtitle }) {
         </div>
       </div>
     </header>
+    <div className="hero">
+      <EcoScene/>
+      <div className="hero-copy">
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+      </div>
+    </div>
+    </>
   )
 }

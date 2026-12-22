@@ -28,7 +28,7 @@ export default function AdminDashboard() {
   const [title, subtitle] = TITLES[location.pathname] || TITLES['/admin']
 
   return (
-    <div className="flex min-h-screen bg-[#F4F6F8]">
+    <div className="workspace flex min-h-screen">
       <Sidebar items={NAV_ITEMS} roleLabel="Municipal Admin" />
       <div className="flex-1 min-w-0">
         <Topbar title={title} subtitle={subtitle} />

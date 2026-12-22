@@ -1,4 +1,5 @@
-import { PackageCheck, Truck } from 'lucide-react'
+import ViewSwitch from './ViewSwitch'
+import { PackageCheck, Truck, List, LayoutGrid } from 'lucide-react'
 import StatusBadge from './StatusBadge'
 import { formatKg, formatPercent } from '../utils/formatting'
 import { EmptyState } from './CollectorTable'
@@ -23,9 +24,10 @@ export default function PriorityQueue({ jobs, onAdvance, onCollect }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="queue space-y-3">
+      <ViewSwitch label="Queue layout" primary="List" alternate="Cards" icons={[List, LayoutGrid]} />
       {jobs.map((job, idx) => (
-        <div key={job.binId} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center gap-4">
+        <div key={job.binId} className="job bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center gap-4">
           <div className="w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
             {job.routeOrder || idx + 1}
           </div>

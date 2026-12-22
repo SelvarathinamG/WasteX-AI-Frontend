@@ -1,3 +1,5 @@
+import ThemeToggle from '../components/ThemeToggle'
+import EcoScene from '../components/EcoScene'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Recycle, MapPin } from 'lucide-react'
@@ -53,16 +55,16 @@ export default function VendorRegister() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="flex flex-col items-center mb-6">
-          <div className="w-12 h-12 rounded-xl bg-wastex-green/15 text-wastex-green flex items-center justify-center mb-3">
-            <Recycle size={26} />
-          </div>
-          <h1 className="text-white text-xl font-extrabold tracking-tight">Register as vendor</h1>
-          <p className="text-slate-400 text-xs mt-1">Join WasteX AI's resource recovery network</p>
-        </div>
-
+    <div className="register min-h-screen bg-navy-950 flex items-center justify-center p-4">
+      <ThemeToggle/>
+      <section className="landscape">
+        <div className="brand"><Recycle size={34}/> WasteX AI</div>
+        <h1>Recover more.<br/><span>Waste less.</span></h1>
+        <p>Join the resource recovery network.</p>
+        <EcoScene/>
+      </section>
+      <div className="signup">
+        <h2>Register as vendor</h2>
         <form onSubmit={handleSubmit} className="bg-navy-900 border border-white/5 rounded-2xl shadow-panel p-6 space-y-3">
           <Field label="Business name" error={errors.businessName}>
             <input className="dark-input" value={form.businessName} onChange={(e) => setForm({ ...form, businessName: e.target.value })} />
@@ -109,6 +111,7 @@ export default function VendorRegister() {
                 <button
                   type="button"
                   key={type}
+                  aria-pressed={wasteTypes.includes(type)}
                   onClick={() => toggleType(type)}
                   disabled={Boolean(form.businessType)}
                   className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${

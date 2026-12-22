@@ -8,7 +8,7 @@ export default function SmartBinCard({ bin, onSimulate, onDelete }) {
   const overall = binOverallStatus(bin.compartments)
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bin-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between">
         <div>
           <p className="font-bold text-slate-800 text-sm">{bin.binName}</p>
